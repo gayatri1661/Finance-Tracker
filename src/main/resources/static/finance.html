@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Daily Finance Tracker</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        form {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 12px #ccc;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .field {
+            flex: 1;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .success {
+            text-align: center;
+            background: #d4edda;
+            color: #155724;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h2>📊 Daily Finance Entry</h2>
+
+<!-- Success Message -->
+<div id="successBox" class="success" style="display:none;">
+    Entry saved successfully! Don't Spend too much! 
+</div>
+
+<form method="post" action="/ui/submit">
+
+    <!-- Date + Entry -->
+    <div class="row">
+
+        <div class="field">
+            <label>Date</label>
+            <input type="date" name="date" required>
+        </div>
+
+        <div class="field">
+            <label>Entry Title</label>
+            <input type="text" name="entry"
+                   placeholder="Eg: Grocery Shopping"
+                   required>
+        </div>
+
+    </div>
+
+    <!-- Row 1 -->
+    <div class="row">
+
+        <div class="field">
+            <label>Rent & Utilities</label>
+            <input type="number" name="rent"
+                   min="0" step="0.01">
+        </div>
+
+        <div class="field">
+            <label>Groceries</label>
+            <input type="number" name="groceries"
+                   min="0" step="0.01">
+        </div>
+
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row">
+
+        <div class="field">
+            <label>Snacks</label>
+            <input type="number" name="snacks"
+                   min="0" step="0.01">
+        </div>
+
+        <div class="field">
+            <label>Food Orders</label>
+            <input type="number" name="foodOrders"
+                   min="0" step="0.01">
+        </div>
+
+    </div>
+
+    <!-- Row 3 -->
+    <div class="row">
+
+        <div class="field">
+            <label>Outings</label>
+            <input type="number" name="outings"
+                   min="0" step="0.01">
+        </div>
+
+        <div class="field">
+            <label>BigBasket Orders</label>
+            <input type="number" name="bigBasket"
+                   min="0" step="0.01">
+        </div>
+
+    </div>
+
+    <!-- Row 4 -->
+    <div class="row">
+
+        <div class="field">
+            <label>Others</label>
+            <input type="number" name="others"
+                   min="0" step="0.01">
+        </div>
+
+        <div class="field">
+            <label>Paid By</label>
+            <select name="paidBy" required>
+                <option value="">Select</option>
+                <option value="Husband">Husband</option>
+                <option value="Wife">Wife</option>
+            </select>
+        </div>
+
+    </div>
+
+    <!-- Notes -->
+    <div class="row">
+
+        <div class="field">
+            <label>Notes</label>
+            <textarea name="notes"
+                      rows="3"
+                      placeholder="Optional notes..."></textarea>
+        </div>
+
+    </div>
+
+    <!-- Submit -->
+    <button type="submit">
+        💾 Save Entry
+    </button>
+
+</form>
+
+
+<!-- Success Script -->
+<script>
+
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("success")) {
+        document.getElementById("successBox").style.display = "block";
+
+        // Auto-hide after 3 seconds
+        setTimeout(() => {
+            document.getElementById("successBox").style.display = "none";
+        }, 3000);
+    }
+
+</script>
+
+</body>
+</html>

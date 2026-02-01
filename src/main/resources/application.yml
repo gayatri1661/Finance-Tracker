@@ -1,0 +1,13 @@
+server:
+  port: 8080
+
+notion:
+  api:
+    base-url: https://api.notion.com/v1
+    token: ${NOTION_TOKEN}
+    version: 2025-09-03
+    database-id: ${NOTION_DATABASE_ID}
+    datasource-id: ${NOTION_DATASOURCE_ID}
+logging:
+  level:
+    root: INFO
